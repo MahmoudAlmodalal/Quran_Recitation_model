@@ -92,3 +92,16 @@ def test_loader_raises_on_missing_file(tmp_path: Path) -> None:
     """A non-existent path raises ``FileNotFoundError``."""
     with pytest.raises(FileNotFoundError):
         load_config(tmp_path / "does_not_exist.yaml")
+
+
+def test_default_config_loads_outside_repository(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert load_config() == load_config(DEFAULT_CONFIG)
+
+
+def test_explicit_relative_config_uses_callers_working_directory(tmp_path: Path, monkeypatch) -> None:
+    configured = load_config(DEFAULT_CONFIG)
+    configured["audio"]["sample_rate"] = 8000
+    (tmp_path / "experiment.yaml").write_text(yaml.safe_dump(configured), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    assert load_config("experiment.yaml")["audio"]["sample_rate"] == 8000
