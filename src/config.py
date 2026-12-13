@@ -12,7 +12,7 @@ from typing import Any
 
 import yaml
 
-DEFAULT_CONFIG_PATH = Path("configs") / "default.yaml"
+DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[1] / "configs" / "default.yaml"
 REQUIRED_SECTIONS: tuple[str, ...] = ("audio", "model", "training", "paths", "app")
 
 
@@ -20,8 +20,9 @@ def load_config(path: str | Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
     """Load and validate a YAML configuration file.
 
     Args:
-        path: Path to the YAML config. Defaults to ``configs/default.yaml``
-            relative to the current working directory.
+        path: Path to the YAML config. The default is resolved from the
+            repository root. An explicit relative path is resolved from the
+            caller's current working directory.
 
     Returns:
         Parsed configuration as a nested dictionary.

@@ -11,9 +11,7 @@ import sys
 from pathlib import Path
 from typing import Callable
 
-import numpy as np
 import pytest
-import soundfile as sf
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -31,6 +29,9 @@ def synthetic_wav_factory(tmp_path: Path) -> Callable[..., Path]:
     Example:
         >>> wav_path = synthetic_wav_factory("clip.wav", seconds=1.0, freq=220)
     """
+
+    import numpy as np
+    import soundfile as sf
 
     def _make(
         name: str = "clip.wav",

@@ -1,15 +1,21 @@
-# Qur'an Recitation Evaluation
+# Qur’an Recitation Evaluation
 
-Audio-based AI system that classifies a recited Qur'an verse into Beginner /
-Intermediate / Advanced and reports an explainable Pronunciation / Tajweed /
-Fluency score breakdown.
+A research scaffold for audio-based Qur’an recitation assessment. The repository contains YAML configuration, dataset preparation scripts, and research notes for proposed pronunciation, tajweed, and fluency scoring. It does not yet provide a validated scoring model or a runnable end-user app.
 
-See [`prompts/`](prompts/) for the per-task prompt pack.
+## Repository guide
 
-## Quickstart
+- `configs/default.yaml`: audio and planned model, training, path, and app settings.
+- `src/config.py`: configuration loader. The built-in default resolves from the repository; explicit relative paths resolve from the working directory.
+- `scripts/`: dataset preparation tooling. Check the dataset terms and local storage requirements before downloading recordings.
+- `tests/`: focused checks for configuration and preparation helpers.
 
-```bash
-python3.10 -m venv .venv
+## Verify the configuration without downloading audio
+
+```sh
+python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install pytest PyYAML
+python -m pytest -q tests/test_config.py
 ```
+
+The audio preparation workflows use additional dependencies listed in `requirements.txt`. Passing the configuration tests does not measure recitation quality or validate the proposed assessment.
